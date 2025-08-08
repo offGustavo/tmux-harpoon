@@ -1,17 +1,14 @@
+.DEFAULT_GOAL := install
 .PHONY: test
 
 INSTALL_PATH?=$$HOME/scripts/harpoon
 IMAGE_NAME=harpoon-test
 
 install: ./harpoon
-	@install -m 0555 -C ./harpoon $(INSTALL_PATH)
+	@install -m 0755 -C ./harpoon $(INSTALL_PATH)
 
 uninstall:
 	@rm $(INSTALL_PATH)
-
-update:
-	@rm $(INSTALL_PATH)
-	@install -m 0555 -C ./harpoon $(INSTALL_PATH)
 
 test: | test/.ran-build-docker
 	@docker run -h $(IMAGE_NAME) --name $(IMAGE_NAME) $(IMAGE_NAME)

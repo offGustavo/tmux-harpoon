@@ -1,6 +1,6 @@
 .PHONY: test
 
-INSTALL_PATH?=/usr/bin/harpoon
+INSTALL_PATH?=$$HOME/scripts/harpoon
 IMAGE_NAME=harpoon-test
 
 install: ./harpoon

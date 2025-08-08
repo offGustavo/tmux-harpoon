@@ -9,6 +9,10 @@ install: ./harpoon
 uninstall:
 	@rm $(INSTALL_PATH)
 
+update:
+	@rm $(INSTALL_PATH)
+	@install -m 0555 -C ./harpoon $(INSTALL_PATH)
+
 test: | test/.ran-build-docker
 	@docker run -h $(IMAGE_NAME) --name $(IMAGE_NAME) $(IMAGE_NAME)
 	@docker rm $(IMAGE_NAME) >/dev/null
